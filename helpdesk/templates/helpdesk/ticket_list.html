@@ -27,7 +27,11 @@
 
         {% for ticket in tickets %}
         <tr>
-            <td>{{ ticket.title }}</td>
+            <td>
+              <a href="{{ ticket.get_absolute_url }}">
+                {{ ticket.title }}
+            </a>
+            </td>
             <td>{{ ticket.author }}</td>
             <td>{{ ticket.get_status_display }}</td>
             <td>{{ ticket.created_at|date:"d.m.Y H:i" }}</td>

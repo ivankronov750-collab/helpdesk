@@ -10,4 +10,9 @@ urlpatterns = [
 
     path("hello/", views.hello, name="hello"),
     path("tickets/", views.ticket_list, name="ticket_list"),
+    path(
+    "tickets/<int:pk>/",
+    views.ticket_detail,
+    name="ticket_detail"
+),
 ]
