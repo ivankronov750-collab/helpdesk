@@ -16,6 +16,17 @@ class Category(models.Model):
 
 
 class Ticket(models.Model):
+    
+    def can_be_edited_by(self, user):
+        """ИТ-отдел правит любые заявки, автор — только свои и только новые."""
+
+        if user.has_perm("helpdesk.change_ticket"):
+            return True
+
+        return (
+            self.created_by == user
+            and self.status == self.Status.NEW
+        )
 
     class Status(models.TextChoices):
         NEW = "new", "Новая"
@@ -82,6 +93,7 @@ class Ticket(models.Model):
         "Изменена",
         auto_now=True
     )
+    
 
     class Meta:
         verbose_name = "заявка"
@@ -92,3 +104,4 @@ class Ticket(models.Model):
     
     def get_absolute_url(self):
         return reverse("ticket_detail", args=[self.pk])
+    

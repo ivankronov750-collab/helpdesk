@@ -10,9 +10,8 @@ urlpatterns = [
 
     path("hello/", views.hello, name="hello"),
     path("tickets/", views.ticket_list, name="ticket_list"),
-    path(
-    "tickets/<int:pk>/",
-    views.ticket_detail,
-    name="ticket_detail"
-),
+    path("tickets/new/", views.ticket_create, name="ticket_create"),
+    path("tickets/<int:pk>/edit/", views.ticket_update, name="ticket_update"),
+    
+    path("tickets/<int:pk>/", views.ticket_detail, name="ticket_detail"),
 ]
