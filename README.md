@@ -1,8 +1,21 @@
-# helpdesk — ЛР №0 (Django)
+# Helpdesk — система учёта заявок ИТ-отдела
 
-Исходный код проекта по лабораторной работе №0. Нужен Python 3.12+.
+## О проекте
 
-## Запуск (Windows PowerShell; на Linux/macOS: python3 и source venv/bin/activate)
+Helpdesk — веб-приложение для регистрации и обработки заявок пользователей в ИТ-отделе. Приложение позволяет сотрудникам создавать заявки и отслеживать их выполнение, а ИТ-специалистам — назначать исполнителей и изменять статусы.
+
+**Автор:** Вильчес Селянин Кристиан
+**Группа:** ПИ402
+
+## Основные технологии
+
+- Python
+- Django
+- SQLite
+- HTML, CSS, Bootstrap
+- Git, GitHub
+
+## Запуск (Windows PowerShell)
 
     py -m venv venv
     venv\Scripts\Activate.ps1
@@ -13,6 +26,3 @@
     python manage.py createsuperuser
     python manage.py runserver
 
-Затем откройте: http://127.0.0.1:8000/ , /admin/ , /hello/ , /tickets/
-
-После установки по желанию обновите requirements.txt: `python -m pip freeze > requirements.txt`

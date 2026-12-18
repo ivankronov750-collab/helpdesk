@@ -1,6 +1,26 @@
+# Виртуальное окружение
 venv/
+.venv/
+
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+
+# База данных
 db.sqlite3
+
+# Секретные данные
 .env
+.env.*
+!.env.example
+
+# Файлы сборки
 staticfiles/
+dist/
+build/
+node_modules/
+
+# Настройки редакторов
+.idea/
+.vscode/
