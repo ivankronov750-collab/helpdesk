@@ -7,6 +7,8 @@ from django.views.decorators.http import require_POST
 from .forms import TicketProcessForm
 from .forms import TicketForm
 
+from django.db.models import Q
+
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
 from .models import Ticket
@@ -25,10 +27,30 @@ def ticket_list(request):
 
     tickets = visible_tickets(request.user).order_by("-created_at")
 
+    status = request.GET.get("status", "")
+    query = request.GET.get("q", "").strip()
+
+    if status:
+        tickets = tickets.filter(status=status)
+
+    if query:
+        tickets = tickets.filter(
+            Q(title__icontains=query)
+            | Q(author__icontains=query)
+            | Q(description__icontains=query)
+        )
+
+    context = {
+        "tickets": tickets,
+        "statuses": Ticket.Status.choices,
+        "status": status,
+        "query": query,
+    }
+
     return render(
         request,
         "helpdesk/ticket_list.html",
-        {"tickets": tickets}
+        context
     )
 
 
@@ -47,7 +69,7 @@ def ticket_detail(request, pk):
     if request.user.has_perm("helpdesk.change_ticket"):
 
         context["process_form"] = TicketProcessForm(
-        instance=ticket
+            instance=ticket
     )
     return render(
         request,
