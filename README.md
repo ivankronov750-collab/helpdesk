@@ -26,3 +26,26 @@ Helpdesk — веб-приложение для регистрации и обр
     python manage.py createsuperuser
     python manage.py runserver
 
+
+## Как запустить
+
+1. Клонировать репозиторий:
+   `git clone ССЫЛКА_НА_РЕПОЗИТОРИЙ`
+
+2. Перейти в папку проекта:
+   `cd helpdesk`
+
+3. Создать виртуальное окружение:
+   `python -m venv venv`
+
+4. Активировать окружение:
+   `.\venv\Scripts\Activate.ps1`
+
+5. Установить Django:
+   `python -m pip install django`
+
+6. Выполнить миграции:
+   `python manage.py migrate`
+
+7. Запустить сервер:
+   `python manage.py runserver`
