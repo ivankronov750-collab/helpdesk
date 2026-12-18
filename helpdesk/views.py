@@ -1,7 +1,10 @@
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
+from django.contrib.auth.decorators import permission_required
+from django.views.decorators.http import require_POST
 
+from .forms import TicketProcessForm
 from .forms import TicketForm
 
 from django.contrib.auth.decorators import login_required
@@ -41,7 +44,11 @@ def ticket_detail(request, pk):
         "ticket": ticket,
         "can_edit": ticket.can_be_edited_by(request.user),
     }
+    if request.user.has_perm("helpdesk.change_ticket"):
 
+        context["process_form"] = TicketProcessForm(
+        instance=ticket
+    )
     return render(
         request,
         "helpdesk/ticket_detail.html",
@@ -142,3 +149,35 @@ def ticket_update(request, pk):
             "page_title": f"Заявка №{ticket.pk}: редактирование"
         }
     )
+
+@require_POST
+@permission_required(
+    "helpdesk.change_ticket",
+    raise_exception=True
+)
+def ticket_process(request, pk):
+
+    ticket = get_object_or_404(Ticket, pk=pk)
+
+    form = TicketProcessForm(
+        request.POST,
+        instance=ticket
+    )
+
+    if form.is_valid():
+
+        form.save()
+
+        messages.success(
+            request,
+            "Заявка обновлена."
+        )
+
+    else:
+
+        messages.error(
+            request,
+            "Не удалось обновить заявку: проверьте значения полей."
+        )
+
+    return redirect(ticket)

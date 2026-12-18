@@ -1,7 +1,7 @@
 from django import forms
-
 from .models import Ticket
 
+from django.contrib.auth import get_user_model
 
 class BootstrapFormMixin:
 
@@ -52,3 +52,22 @@ class TicketForm(BootstrapFormMixin, forms.ModelForm):
             )
 
         return title
+    
+
+class TicketProcessForm(BootstrapFormMixin, forms.ModelForm):
+
+    class Meta:
+        model = Ticket
+        fields = ["status", "assignee"]
+
+    def __init__(self, *args, **kwargs):
+
+        super().__init__(*args, **kwargs)
+
+        assignee = self.fields["assignee"]
+
+        assignee.queryset = get_user_model().objects.filter(
+            groups__name="ИТ-отдел"
+        )
+
+        assignee.empty_label = "— не назначен —"
